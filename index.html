@@ -177,6 +177,61 @@
       .btn-dark { background:#0f1f3d; color:#fff; }
       .btn-dark:hover { background:#0078ff; transform:translateY(-2px); }
 
+
+/* ═══════════════════════════════════════
+   EDUCATION
+═══════════════════════════════════════ */
+#education { background: #ffffff; }
+
+.education-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.edu-card {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 28px 24px;
+  transition: box-shadow .35s, transform .35s;
+}
+.edu-card:hover {
+  box-shadow: 0 10px 32px rgba(0,120,255,0.1);
+  transform: translateY(-4px);
+}
+
+.edu-icon {
+  flex-shrink: 0;
+  width: 48px; height: 48px;
+  background: #eff6ff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #0078ff; font-size: 1.2em;
+}
+
+.edu-body { flex: 1; }
+
+.edu-year {
+  font-size: 0.78em; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.2px;
+  color: #0078ff; display: block; margin-bottom: 6px;
+}
+
+.edu-body h3 {
+  font-size: 1em; font-weight: 700;
+  color: #0f1f3d; margin-bottom: 6px; line-height: 1.4;
+}
+
+.edu-institute {
+  font-size: 0.9em; color: #6b7280; line-height: 1.6;
+}
+
       /* ═══════════════════════════════════════
          SKILLS — P2
       ═══════════════════════════════════════ */
@@ -342,6 +397,7 @@
       <div class="nav-logo">&lt;SatyaGanesh /&gt;</div>
       <ul class="nav-links" id="nav-links">
         <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li> 
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -370,10 +426,10 @@
 
     <!-- ════════ ABOUT ════════ -->
     <section id="about">
-      <div class="section-head reveal"><h1>About Me </h1></div>
+      <div class="section-head reveal"><h1>About Me</h1></div>
       <div class="about-inner reveal">
         <div class="profile-img-wrap">
-  <img src="./assets/img/satya.jpg" alt="Satya Ganesh"
+   <img src="./assets/img/satya.jpg" alt="Satya Ganesh"
        style="width:100%;height:100%;object-fit:cover;" />
 </div>
         <p>I'm <strong>Satya Ganesh</strong>, a Data Analyst based in Hyderabad with a B.Tech in Electronics and Communication Engineering. I specialize in building end-to-end analytics pipelines — from raw data ingestion and SQL-based quality validation to dimensional modeling, KPI design, and executive Power BI reporting.</p>
@@ -381,11 +437,60 @@
         <div class="contact-meta">
           <strong>Email:</strong> <a href="mailto:satyaganesh415@gmail.com">satyaganesh415@gmail.com</a><br />
           <strong>Phone:</strong> +91 7815977717<br />
-          <strong>Location:</strong> Hyderabad, India 
+          <strong>Location:</strong> Hyderabad, India
         </div>
         <a class="btn btn-primary" href="https://drive.google.com/file/d/1F3KeZDZ3FV2IjGY7oej72i9oWgV9CLXd/view?usp=sharing" target="_blank">View Resume</a>
       </div>
     </section>
+
+
+<!-- ═══════════════════ EDUCATION ═══════════════════ -->
+<section id="education">
+  <div class="section-head reveal">
+    <h1>Education</h1>
+    <p>Academic background that built my foundation in engineering and analytics.</p>
+  </div>
+
+  <div class="education-grid reveal-stagger">
+
+    <div class="edu-card">
+      <div class="edu-icon"><i class="fa fa-graduation-cap"></i></div>
+      <div class="edu-body">
+        <span class="edu-year">2022 – 2025</span>
+        <h3>B.Tech — Electronics & Communication Engineering</h3>
+        <p class="edu-institute">Amrita Sai Institute of Science and Technology, Paritala</p>
+        <div class="badge-wrap" style="margin-top:12px;">
+          <span class="badge b-blue">CGPA: 7.5</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-icon"><i class="fa fa-book"></i></div>
+      <div class="edu-body">
+        <span class="edu-year">2019 – 2022</span>
+        <h3>Diploma — Electronics & Communication Engineering</h3>
+        <p class="edu-institute">Vikas Polytechnic College, Visannapeta</p>
+        <div class="badge-wrap" style="margin-top:12px;">
+          <span class="badge b-green">Percentage: 69%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-icon"><i class="fa fa-book"></i></div>
+      <div class="edu-body">
+        <span class="edu-year">2018 – 2019</span>
+        <h3>SSC — Secondary School Certificate</h3>
+        <p class="edu-institute">ZP High School, Mallela</p>
+        <div class="badge-wrap" style="margin-top:12px;">
+          <span class="badge b-purp">GPA: 8/10</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
 
     <!-- ════════ SKILLS ════════ -->
     <section id="skills">
@@ -484,7 +589,7 @@
             <li>Implemented profit margin calculations with a configurable 60% profit target indicator; applied conditional formatting to highlight performance against thresholds and trend directions.</li>
             <li>Designed Low-Box Shipment (LBS) logic to segment and identify small shipment inefficiencies; built executive summary tiles and interactive date filtering for fast, reliable business decision-making.</li>
           </ul>
-          <a class="btn btn-dark" target="_blank" href="https://github.com/SatyaGanesh07/Credit-Risk-Credit-Score-Analysis-Python-EDA.git">View on GitHub →</a>
+          <a class="btn btn-dark" target="_blank" href="https://github.com/SatyaGanesh07/Awesome-Choco-Sales-Analytics-PowerBi.git">View on GitHub →</a>
         </div>
       </div>
 
@@ -520,7 +625,7 @@
       </div>
 
       <div class="explore-more reveal">
-        <a href="https://github.com/SatyaGanesh07" target="_blank" class="btn btn-primary">🔍 &nbsp;Explore More Projects on GitHub</a>
+        <a href="https://github.com/SatyaGanesh07" target="_blank" class="btn btn-primary"> &nbsp;Explore More Projects on GitHub</a>
       </div>
     </section>
 
@@ -616,6 +721,7 @@
           <span class="footer-label">Quick Links</span>
           <ul>
             <li><a href="#about">About</a></li>
+            <li><a href="#skills">Education</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
