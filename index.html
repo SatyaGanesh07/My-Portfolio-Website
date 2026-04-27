@@ -1,598 +1,689 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <!-- Metadata of the Webpage -->
-    <!-- Character-set Metadata -->
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <!-- Viewport Metadata -->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Description Metadata-->
-    <meta name="description" content="Portfolio Website" />
-    <!-- Author Metadata -->
-    <meta name="author" content="Satya Ganesh" />
-    <!-- Keyword Metadata -->
-    <meta
-      name="keywords"
-      content="Satya Ganesh, Satya Ganesh DPS,
-        Satya Ganesh DPSRKP, Satya Ganesh UMass, Satya Ganesh
-        UMass Amherst, Satya Ganesh New Delhi, Satya Ganesh
-        Amherst, Satya Ganesh ISSDC, Satya Ganesh NASA,
-        Satya Ganesh, Satya Ganesh Website, Satya G"
-    />
-    <!-- Webpage Logo -->
+    <meta name="description" content="Satya Ganesh — Data Analyst | SQL · Power BI · Snowflake · Python" />
+    <meta name="author" content="Venkata Satya Ganesh" />
+    <meta name="keywords" content="Satya Ganesh, Data Analyst, Power BI Developer, SQL, Python, Snowflake, ETL, Hyderabad" />
     <link rel="shortcut icon" href="./assets/img/2.ico" />
-    <!-- Webpage Title -->
-    <title>SatyaGanesh DataAnalyst</title>
+    <title>Satya Ganesh | Data Analyst</title>
 
-    
-      <!-- Import CSS: Main Stylesheet -->
-  <link rel="stylesheet" href="./assets/css/main.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.15.1/devicon.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- ✅ Mobile Footer Spacing Fix -->
-  <style>
-    @media (max-width: 768px) {
-      footer a[href^="mailto"],
-      footer a[href^="tel"],
-      footer a[href="#"] {
-        display: block;
-        margin: 10px 0;
-        text-align: center;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .header h1 span:first-child {
-        font-size: 0.5em; /* Reduced size further for mobile screens */
-      }
-    }
-  </style>
-</head>
-
-    <!-- Import CSS: Main Stylesheet -->
     <link rel="stylesheet" href="./assets/css/main.css" />
-    <!-- Import Devicon for skill icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.15.1/devicon.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.15.1/devicon.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+
+    <style>
+      /* ═══════════════════════════════════════
+         BASE — Portfolio 2 theme
+      ═══════════════════════════════════════ */
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+        color: #1a1a2e;
+        background: #fff;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ═══════════════════════════════════════
+         FIXED NAV — P1 structure · P2 theme
+         Over hero  → dark navy (matches header)
+         Over content → white with subtle shadow
+      ═══════════════════════════════════════ */
+      nav {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 6%;
+        /* default = over dark hero */
+        background: rgba(9, 19, 32, 0.88);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(78, 168, 222, 0.14);
+        transition: background 0.35s, border-color 0.35s, box-shadow 0.35s;
+      }
+
+      /* When scrolled past hero, switch to P2's white style */
+      nav.scrolled {
+        background: rgba(255, 255, 255, 0.95);
+        border-bottom-color: #e5e7eb;
+        box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
+      }
+
+      /* Logo */
+      .nav-logo {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #48cae4;           /* P2 cyan — visible on dark */
+        letter-spacing: 0.03em;
+        transition: color 0.3s;
+      }
+      nav.scrolled .nav-logo { color: #0078ff; }  /* P2 blue — visible on white */
+
+      /* Links */
+      .nav-links {
+        display: flex;
+        gap: 34px;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #9ecfda;           /* P2 light on dark */
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding-bottom: 3px;
+        border-bottom: 2px solid transparent;
+        transition: color 0.25s, border-color 0.25s;
+      }
+      .nav-links a:hover { color: #fff; border-color: #48cae4; }
+
+      nav.scrolled .nav-links a { color: #4b5563; }
+      nav.scrolled .nav-links a:hover { color: #0078ff; border-color: #0078ff; }
+
+      /* Mobile hamburger */
+      .nav-toggle {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        padding: 4px;
+      }
+      .nav-toggle span {
+        display: block; width: 22px; height: 2px;
+        background: #9ecfda; border-radius: 2px; transition: background 0.2s;
+      }
+      nav.scrolled .nav-toggle span { background: #4b5563; }
+
+      /* ═══════════════════════════════════════
+         SCROLL-REVEAL
+      ═══════════════════════════════════════ */
+      .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.65s ease, transform 0.65s ease; }
+      .reveal.visible { opacity: 1; transform: translateY(0); }
+
+      .reveal-stagger > * { opacity: 0; transform: translateY(22px); transition: opacity 0.55s ease, transform 0.55s ease; }
+      .reveal-stagger.visible > *:nth-child(1){opacity:1;transform:none;transition-delay:.05s;}
+      .reveal-stagger.visible > *:nth-child(2){opacity:1;transform:none;transition-delay:.15s;}
+      .reveal-stagger.visible > *:nth-child(3){opacity:1;transform:none;transition-delay:.25s;}
+      .reveal-stagger.visible > *:nth-child(4){opacity:1;transform:none;transition-delay:.35s;}
+      .reveal-stagger.visible > *:nth-child(5){opacity:1;transform:none;transition-delay:.45s;}
+
+      /* ═══════════════════════════════════════
+         HEADER — P2 dark hero
+      ═══════════════════════════════════════ */
+      .header {
+        background: linear-gradient(145deg, #091320 0%, #162540 55%, #1e3a6e 100%);
+        min-height: 100vh;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center; padding: 120px 24px 60px;
+        position: relative; overflow: hidden;
+      }
+      .header::before {
+        content: ''; position: absolute; inset: 0;
+        background: radial-gradient(ellipse at 18% 28%, rgba(72,202,228,0.07) 0%, transparent 55%),
+                    radial-gradient(ellipse at 82% 72%, rgba(0,90,200,0.07) 0%, transparent 55%);
+        pointer-events: none;
+      }
+
+      .header-inner { position: relative; z-index: 1; animation: heroIn 0.85s ease both; }
+      @keyframes heroIn { from{opacity:0;transform:translateY(30px);} to{opacity:1;transform:translateY(0);} }
+
+      .header-greeting { display:block; font-size:0.8em; font-weight:500; color:#7ecfde; letter-spacing:5px; text-transform:uppercase; margin-bottom:14px; animation:heroIn .85s .12s ease both; }
+      .site-title { display:block; font-family:'Playfair Display',Georgia,serif; font-size:clamp(2.8em,7vw,5em); font-weight:900; color:#fff; letter-spacing:-1.5px; line-height:1.06; animation:heroIn .85s .22s ease both; }
+      .site-description { display:block; font-size:clamp(.82em,2vw,1em); font-weight:400; color:#9ecfda; margin-top:16px; letter-spacing:1.8px; line-height:1.75; animation:heroIn .85s .32s ease both; }
+
+      .header-icons { display:flex; gap:26px; justify-content:center; margin:30px 0 8px; animation:heroIn .85s .42s ease both; }
+      .header-icons a { color:#9ecfda; font-size:1.55em; text-decoration:none; transition:color .3s,transform .3s; display:inline-block; }
+      .header-icons a:hover { color:#48cae4; transform:translateY(-3px); }
+
+      .down { position:absolute; bottom:30px; left:50%; transform:translateX(-50%); color:#7ecfde; font-size:1.25em; text-decoration:none; animation:arrowBounce 2.2s infinite; }
+      @keyframes arrowBounce { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(8px);} }
+
+      /* ═══════════════════════════════════════
+         SHARED SECTION — P2
+      ═══════════════════════════════════════ */
+      section { padding: 90px 24px; }
+
+      .section-head { text-align:center; margin-bottom:56px; }
+      .section-head h1 { font-family:'Playfair Display',Georgia,serif; font-size:clamp(1.9em,4vw,2.5em); font-weight:700; color:#0f1f3d; display:inline-block; position:relative; }
+      .section-head h1::after { content:''; display:block; width:44px; height:3px; background:#0078ff; border-radius:2px; margin:10px auto 0; }
+      .section-head p { color:#6b7280; font-size:1em; margin-top:14px; line-height:1.8; max-width:560px; margin-left:auto; margin-right:auto; }
+
+      /* ═══════════════════════════════════════
+         ABOUT — P2
+      ═══════════════════════════════════════ */
+      #about { background:#f8fafc; }
+      .about-inner { max-width:800px; margin:0 auto; text-align:center; }
+      .profile-img-wrap { width:280px; height:280px; border-radius:50%; border:4px solid #0078ff; overflow:hidden; box-shadow:0 6px 30px rgba(0,120,255,0.18); background:linear-gradient(135deg,#dbeafe,#bfdbfe); display:flex; align-items:center; justify-content:center; font-size:3.2em; color:#93c5fd; margin:0 auto 28px; }
+      .about-inner p { font-size:1.02em; color:#374151; line-height:1.9; text-align:justify; margin-bottom:18px; }
+      .contact-meta { font-size:.97em; line-height:2.1; color:#4b5563; margin:22px 0 28px; }
+      .contact-meta a { color:#0078ff; text-decoration:none; }
+      .contact-meta a:hover { text-decoration:underline; }
+
+      .btn { display:inline-block; padding:12px 30px; border-radius:7px; font-weight:700; font-size:.93em; text-decoration:none; letter-spacing:.4px; transition:background .3s,transform .25s,box-shadow .3s; }
+      .btn-primary { background:#0078ff; color:#fff; box-shadow:0 4px 18px rgba(0,120,255,0.28); }
+      .btn-primary:hover { background:#005fcc; transform:translateY(-2px); box-shadow:0 8px 26px rgba(0,120,255,0.3); }
+      .btn-dark { background:#0f1f3d; color:#fff; }
+      .btn-dark:hover { background:#0078ff; transform:translateY(-2px); }
+
+      /* ═══════════════════════════════════════
+         SKILLS — P2
+      ═══════════════════════════════════════ */
+      #skills { background:#fff; }
+      .skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(248px,1fr)); gap:24px; max-width:1100px; margin:0 auto; }
+      .skill-card { background:#f8fafc; border:1px solid #e5e7eb; border-radius:14px; padding:30px 22px; text-align:center; transition:box-shadow .35s,transform .35s; }
+      .skill-card:hover { box-shadow:0 10px 34px rgba(0,120,255,0.1); transform:translateY(-5px); }
+      .skill-card h2 { font-size:.75em; font-weight:700; color:#0f1f3d; text-transform:uppercase; letter-spacing:1.4px; border-bottom:2px solid #e5e7eb; padding-bottom:10px; margin-bottom:18px; }
+      .icons-row { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; align-items:center; min-height:50px; margin-bottom:16px; }
+      .icons-row i { font-size:40px; }
+      .icons-row img { height:36px; width:auto; }
+      .skill-card p { font-size:.88em; color:#4b5563; line-height:1.75; margin-bottom:16px; }
+      .badge-wrap { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; }
+      .badge { display:inline-block; padding:4px 13px; border-radius:20px; font-size:.77em; font-weight:600; }
+      .b-blue  { background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; }
+      .b-green { background:#f0fdf4; color:#16a34a; border:1px solid #bbf7d0; }
+      .b-purp  { background:#faf5ff; color:#7c3aed; border:1px solid #ddd6fe; }
+      .b-org   { background:#fff7ed; color:#ea580c; border:1px solid #fed7aa; }
+
+      /* ═══════════════════════════════════════
+         PROJECTS — P2
+      ═══════════════════════════════════════ */
+      #projects { background:#f0f4f8; }
+      .project-card { display:flex; flex-wrap:wrap; background:#fff; border-radius:16px; box-shadow:0 4px 22px rgba(0,0,0,.07); overflow:hidden; margin-bottom:42px; max-width:1060px; margin-left:auto; margin-right:auto; transition:box-shadow .35s,transform .35s; }
+      .project-card:hover { box-shadow:0 18px 52px rgba(0,120,255,0.13); transform:translateY(-5px); }
+      .project-card.reverse { flex-direction:row-reverse; }
+      .project-img-side { flex:0 0 310px; min-height:260px; background:linear-gradient(135deg,#dbeafe 0%,#c3d9f8 100%); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+      .project-img-side img { width:100%; height:100%; object-fit:cover; display:block; }
+      .img-ph { display:flex; flex-direction:column; align-items:center; gap:10px; color:#93c5fd; font-size:.82em; font-weight:600; text-align:center; padding:28px; }
+      .img-ph i { font-size:2.8em; }
+      .project-body { flex:1; padding:38px 42px; text-align:left; min-width:0; }
+      .project-body h3 { font-family:'Playfair Display',Georgia,serif; font-size:1.22em; font-weight:700; color:#0f1f3d; margin-bottom:8px; line-height:1.35; }
+      .project-tools { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0; }
+      .project-tools i { font-size:30px; }
+      .project-tools img { height:28px; width:auto; }
+      .project-badges { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:18px; }
+      .project-bullets { list-style:none; margin-bottom:20px; }
+      .project-bullets li { font-size:.93em; color:#374151; line-height:1.8; padding:5px 0 5px 20px; position:relative; }
+      .project-bullets li::before { content:'▸'; position:absolute; left:0; color:#0078ff; font-size:.9em; }
+      .explore-more { text-align:center; margin:0 0 10px; }
+
+      /* ═══════════════════════════════════════
+         CONTACT — P1 two-column layout · P2 light theme
+         bg #fff · headings #0f1f3d · accent #0078ff
+         icon bg #eff6ff · form bg #f8fafc
+      ═══════════════════════════════════════ */
+      #contact { background: #fff; }
+
+      .contact-inner-2col {
+        max-width: 960px; margin: 0 auto;
+        display: grid; grid-template-columns: 1fr 1fr;
+        gap: 64px; align-items: start;
+      }
+
+      /* Left info */
+      .contact-info-col h2 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 2rem; font-weight: 700; color: #0f1f3d;
+        line-height: 1.25; margin-bottom: 14px;
+      }
+      .contact-info-col h2 em { font-style: italic; color: #0078ff; }
+      .contact-info-col > p { color: #6b7280; font-size: .96em; line-height: 1.8; margin-bottom: 36px; }
+
+      .contact-items { display: flex; flex-direction: column; gap: 18px; }
+      .contact-item  { display: flex; align-items: center; gap: 14px; }
+
+      .contact-item-icon {
+        width: 42px; height: 42px; border-radius: 9px;
+        background: #eff6ff; border: 1px solid #bfdbfe;
+        display: flex; align-items: center; justify-content: center;
+        color: #0078ff; font-size: 1rem; flex-shrink: 0;
+        transition: background .2s, border-color .2s, box-shadow .2s;
+      }
+      .contact-item:hover .contact-item-icon {
+        background: #dbeafe; border-color: #0078ff;
+        box-shadow: 0 4px 14px rgba(0,120,255,0.15);
+      }
+
+      .contact-item-text .ci-label { font-size:.72em; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:#6b7280; display:block; margin-bottom:2px; }
+      .contact-item-text .ci-val   { color:#1a1a2e; font-size:.93em; font-weight:500; }
+      .contact-item-text .ci-val a { color:#0078ff; text-decoration:none; transition:color .2s; }
+      .contact-item-text .ci-val a:hover { color:#005fcc; text-decoration:underline; }
+
+      /* Right form — P2 card style */
+      .contact-form-col {
+        background: #f8fafc; border: 1px solid #e5e7eb;
+        border-radius: 14px; padding: 36px 30px;
+        box-shadow: 0 4px 24px rgba(0,0,0,.06);
+        display: flex; flex-direction: column; gap: 14px;
+      }
+
+      .form-group { display:flex; flex-direction:column; gap:5px; }
+      .form-group label { font-size:.72em; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:#6b7280; }
+      .form-group input,
+      .form-group textarea {
+        width:100%; background:#fff; border:1px solid #d1d5db; border-radius:8px;
+        padding:12px 15px; color:#1a1a2e;
+        font-family:'Plus Jakarta Sans',sans-serif; font-size:.95em;
+        transition:border-color .25s,box-shadow .25s; outline:none;
+      }
+      .form-group input:focus,
+      .form-group textarea:focus { border-color:#0078ff; box-shadow:0 0 0 3px rgba(0,120,255,0.1); }
+      .form-group textarea { resize:vertical; min-height:120px; }
+
+      .form-submit-btn {
+        width:100%; padding:13px; background:#0078ff; color:#fff;
+        border:none; border-radius:8px; font-size:.97em; font-weight:700;
+        font-family:'Plus Jakarta Sans',sans-serif; cursor:pointer; letter-spacing:.5px;
+        transition:background .3s,transform .25s,box-shadow .3s;
+        box-shadow:0 4px 18px rgba(0,120,255,0.28);
+      }
+      .form-submit-btn:hover { background:#005fcc; transform:translateY(-2px); box-shadow:0 8px 26px rgba(0,120,255,0.3); }
+      .form-submit-btn:disabled { opacity:.7; cursor:not-allowed; transform:none; }
+
+      /* ═══════════════════════════════════════
+         RESUME STRIP & FOOTER — P2
+      ═══════════════════════════════════════ */
+      .resume-strip { text-align:center; padding:44px 24px; background:#f0f4f8; }
+
+      footer { background:linear-gradient(145deg,#091320 0%,#162540 100%); padding:64px 24px 32px; color:#fff; }
+      .footer-grid { display:flex; flex-wrap:wrap; gap:50px; justify-content:center; max-width:1000px; margin:0 auto 44px; }
+      .footer-col { flex:1; min-width:220px; }
+      .footer-name { font-family:'Playfair Display',Georgia,serif; font-size:1.15em; font-weight:700; color:#a8dadc; display:block; margin-bottom:12px; }
+      .footer-col p { color:#9ca3af; font-size:.92em; line-height:1.75; }
+      .footer-label { font-size:.72em; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:#7ecfde; display:block; margin-bottom:14px; }
+      .footer-social { margin-top:18px; display:flex; gap:18px; }
+      .footer-social a { color:#a8dadc; font-size:1.4em; text-decoration:none; transition:color .3s,transform .3s; }
+      .footer-social a:hover { color:#48cae4; transform:translateY(-2px); }
+      .footer-col ul { list-style:none; }
+      .footer-col ul li { margin-bottom:10px; }
+      .footer-col ul li a { color:#9ca3af; text-decoration:none; font-size:.92em; transition:color .3s; }
+      .footer-col ul li a:hover { color:#a8dadc; }
+      .footer-col ul li i { margin-right:8px; color:#48cae4; }
+      .footer-bottom { border-top:1px solid #ffffff12; padding-top:24px; text-align:center; font-size:.86em; color:#6b7280; }
+
+      /* ═══════════════════════════════════════
+         RESPONSIVE
+      ═══════════════════════════════════════ */
+      @media(max-width:900px){ .contact-inner-2col { grid-template-columns:1fr; gap:40px; } }
+      @media(max-width:768px){
+        .project-card,.project-card.reverse { flex-direction:column; }
+        .project-img-side { flex:none; width:100%; min-height:190px; }
+        .project-body { padding:26px 20px; }
+        .skills-grid { grid-template-columns:1fr; }
+        .footer-grid { flex-direction:column; gap:30px; }
+        nav { padding:14px 5%; }
+        .nav-links { gap:18px; }
+        .nav-links a { font-size:.75rem; }
+      }
+      @media(max-width:520px){
+        .nav-links { display:none; }
+        .nav-links.open { display:flex; flex-direction:column; position:absolute; top:56px; left:0; right:0; background:rgba(9,19,32,0.97); padding:20px 5%; gap:14px; border-bottom:1px solid rgba(78,168,222,0.14); }
+        nav.scrolled .nav-links.open { background:rgba(255,255,255,0.98); border-bottom-color:#e5e7eb; }
+        .nav-toggle { display:flex; }
+      }
+    </style>
   </head>
 
   <body>
-    <div id="particles-js"></div>
-    <div class="header">
+
+    <!-- ════════ FIXED NAV — P1 structure · P2 colours ════════ -->
+    <nav id="main-nav">
+      <div class="nav-logo">&lt;SatyaGanesh /&gt;</div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+
+    <!-- ════════ HEADER — P2 dark hero ════════ -->
+    <div class="header" id="hero-section">
+      <div class="header-inner">
         <h1>
-          <span style="font-weight: bold; color: #fffdfd; font-size: 0.7em;">Hi There I'm,</span><br>
-          <span class="site-title">SatyaGanesh</span>
-          <span class="site-description">Data Analyst • SQL Expert • Power BI Developer • Python</span>
+          <span class="header-greeting">Hi, I'm</span>
+          <span class="site-title">Satya Ganesh</span>
+          <span class="site-description">Data Analyst &nbsp;·&nbsp; SQL &nbsp;·&nbsp; Power BI &nbsp;·&nbsp; Snowflake &nbsp;·&nbsp; Python</span>
         </h1>
         <div class="header-icons">
-          <a aria-label="My LinkedIn Profile" target="_blank" href="https://www.linkedin.com/in/satyaganesh-data-analyst/">
-            <i class="icon fa fa-linkedin" aria-hidden="true"></i>
-          </a>
-          <a aria-label="My Github Profile" target="_blank" href="https://github.com/SatyaGanesh07">
-            <i class="icon fa fa-github-alt" aria-hidden="true"></i>
-          </a>
-          <a aria-label="My Résumé" target="_blank" href="https://drive.google.com/file/d/1Y8skzKjoa-xGsu43SUaz-i0OuHQ2Po1W/view?usp=sharing">
-            <i class="icon fa fa fa-file-pdf-o" aria-hidden="true"></i>
-          </a>
-         
-        </div>
-        <div class="header-links">
-          <a class="link" href="#about" data-scroll>About Me</a>
-          <a class="link" href="#skills" data-scroll>Skills</a>
-          <a class="link" href="#projects" data-scroll>Projects</a>
-          <a class="link" href="#contact" data-scroll>Contact</a>
+          <a aria-label="LinkedIn" target="_blank" href="https://www.linkedin.com/in/satyaganesh-data-analyst/"><i class="fa fa-linkedin"></i></a>
+          <a aria-label="GitHub"   target="_blank" href="https://github.com/SatyaGanesh07"><i class="fa fa-github-alt"></i></a>
+          <a aria-label="Resume"   target="_blank" href="https://drive.google.com/file/d/1F3KeZDZ3FV2IjGY7oej72i9oWgV9CLXd/view?usp=sharing"><i class="fa fa-file-pdf-o"></i></a>
         </div>
       </div>
-      <a class="down" href="#about" data-scroll><i class="icon fa fa-chevron-down" aria-hidden="true"></i></a>
+      <a class="down" href="#about"><i class="fa fa-chevron-down"></i></a>
     </div>
 
-    <!-- Home Section -->
-    <section id="home">
-      <!-- Add content for the home section here -->
-    </section>
-
-    <!-- About Section -->
+    <!-- ════════ ABOUT ════════ -->
     <section id="about">
-      <!-- User Introduction-->
-      <div class="user-details">
-        <h1>My Story</h1>
-   <picture>
-  <source
-    type="image/webp"
-    srcset="./assets/img/jpg/2.jpg"
-    alt="Satya Ganesh"
-    width="40%"
-    style="border-radius: 50%"
-  />
-  <img
-    src="./assets/img/webp/"
-    alt="Satya Ganesh"
-    width="40%"
-    style="border-radius: 50%"
-  />
-</picture>
+      <div class="section-head reveal"><h1>About Me</h1></div>
+      <div class="about-inner reveal">
+        <div class="profile-img-wrap">
+  <img src="C:\Users\satya\OneDrive\Desktop\new portfolio\img\jpg\satya.jpg" alt="Satya Ganesh"
+       style="width:100%;height:100%;object-fit:cover;" />
+</div>
+        <p>I'm <strong>Satya Ganesh</strong>, a Data Analyst based in Hyderabad with a B.Tech in Electronics and Communication Engineering. I specialize in building end-to-end analytics pipelines — from raw data ingestion and SQL-based quality validation to dimensional modeling, KPI design, and executive Power BI reporting.</p>
+        <p>My work spans cloud data warehousing in Snowflake, layered ETL architecture (RAW → STAGING → CLEAN → DIM/FACT), statistical EDA in Python, and DAX-driven dashboards that surface actionable business insights. I approach every project with a problem-first mindset: understand the business question, fix the data quality gaps, model it correctly, then deliver insights that are reliable and reproducible.</p>
+        <div class="contact-meta">
+          <strong>Email:</strong> <a href="mailto:satyaganesh415@gmail.com">satyaganesh415@gmail.com</a><br />
+          <strong>Phone:</strong> +91 7815977717<br />
+          <strong>Location:</strong> Hyderabad, India
+        </div>
+        <a class="btn btn-primary" href="https://drive.google.com/file/d/1F3KeZDZ3FV2IjGY7oej72i9oWgV9CLXd/view?usp=sharing" target="_blank">View Resume</a>
+      </div>
+    </section>
 
-        <p>
-          <span style="font-weight: bold; color: #000; font-size: 1.2em;">I'm Satya Ganesh</span>
-        </p>
-        <p>
-          A passionate Data Analyst with a B.Tech in Electronics and Communication Engineering. I specialize in Python, SQL, Excel, and Power BI, with practical experience in data cleaning, KPI creation, and dashboard development. I enjoy exploring data to uncover insights that drive smarter business decisions and improve performance. My projects reflect strong analytical thinking, attention to detail, and a results-focused mindset. I’m eager to apply my skills in real-world environments, turning complex data into meaningful stories and impactful solutions.
-        </p>
-
-
-  <!-- Contact Info -->
-  <p style="font-size: 1em; margin-bottom: 30px;">
-    <span style="color: #000000; font-weight: bold;">Email:</span>
-    <a href="mailto:satyaganesh415@gmail.com" style="color: #2f82f7; text-decoration: none;">satyaganesh415@gmail.com</a><br />
-    
-
-    <span style="color: #000000; font-weight: bold;">Phone:</span>
-    <a href="tel:+917815977717" style="color: #000000; text-decoration: none;">+91 7815977717</a><br />
-
-    <span style="color: #000000; font-weight: bold;">Location:</span>
-    <span style="color: #000000;">Hyderabad</span>
-  </p>
-
-  <!-- Resume Button Centered -->
-  <div style="margin-top: 20px;">
-    <a href="https://drive.google.com/file/d/1Efm7qOqBubXK_-nxanHp7uHboOVnI9WA/view?usp=sharing" target="_blank"
-       style="display: inline-block; padding: 10px 24px; background-color: #007acc; color: #fff; border: none; border-radius: 4px; text-decoration: none; font-weight: bold;">
-      Resume
-    </a>
-  </div>
-</section>
-
-    <!-- Skills Section -->
+    <!-- ════════ SKILLS ════════ -->
     <section id="skills">
-  <div class="user-details">
-    <h1>Skills</h1>
-  </div>
-  <div class="user">
-    <!-- Data Analysis & Visualization -->
-    <div class="tech">
-      <h2>Data Analysis & Visualization</h2>
-      <i class="devicon-python-plain colored" style="font-size: 45px;"></i>
-      <img height="47" width="47" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="NumPy" />
-      <img height="47" width="47" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" alt="Pandas" />
-      <img src="https://seaborn.pydata.org/_static/logo-wide-lightbg.svg" alt="Seaborn" style="height:32px;vertical-align:middle;" />
-      <img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg" alt="Power BI" style="height:32px;vertical-align:middle;" />
-      <p>
-        Core programming knowledge in Python used for<br>
-        data analysis, automation, and scripting. Proficient in<br>
-        using Python libraries, Excel, and Power BI for data cleaning,<br>
-        visualization, and dashboard creation.
-      </p>
-    </div>
-
-    <!-- Database -->
-    <div class="tech">
-      <h2>Database</h2>
-      <i class="devicon-mysql-plain-wordmark colored"></i>
-      <i class="devicon-postgresql-plain-wordmark colored"></i>
-      <i class="devicon-mongodb-plain-wordmark colored"></i>
-      <i class="devicon-sqlite-plain-wordmark colored"></i>
-      <p>
-        Hands-on experience in writing complex SQL queries for<br>
-        data extraction, performance analysis, and data transformation<br>
-        for KPI reporting.
-      </p>
-    </div>
-
-    <!-- Tools & Platforms -->
-    <div class="tech">
-      <h2>Tools & Platforms</h2>
-      <i class="devicon-git-plain-wordmark colored" style="font-size: 65px;"></i>
-      <i class="devicon-jira-plain colored" style="font-size: 55px;"></i>
-      <i class="devicon-github-original-wordmark colored" style="font-size: 55px;"></i>
-      <i class="devicon-vscode-plain colored" style="font-size: 55px;"></i>
-      <p>
-        Experienced with Git, GitHub, and VS Code.<br>
-        Use Git and Excel for version control, collaboration,<br>
-        and data manipulation.
-      </p>
-    </div>
-
-    <!-- Web Development -->
-    <!--
-    <div class="tech">
-      <h2>Web Development</h2>
-      <i class="devicon-html5-plain-wordmark colored"></i>
-      <i class="devicon-css3-plain-wordmark colored"></i>
-      <i class="devicon-javascript-plain colored"></i>
-      <p>
-        Built and deployed personal projects using HTML, CSS,<br>
-        and JavaScript. Familiar with responsive design<br>
-        and basic frontend frameworks.
-      </p>
-    </div>
-    -->
-  </div>
-</section>
-
-<!-- Education Section -->
-<!-- <section id="education" class="user-details">
-  <h1>Education</h1>
-  <div style="max-width: 800px; margin: auto;">
-    <p><strong>Bachelor of Technology in Electronics & Communication Engineering</strong><br>
-    Amrita Sai Institute of Science and Technology, Paritala<br>
-    2022 – 2025 | CGPA: 6.85</p>
-
-    <p><strong>Diploma in Electronics & Communication Engineering</strong><br>
-    Vikas Polytechnic College, Visannapeta<br>
-    2019 – 2022 | Percentage: 69%</p>
-
-    <p><strong>Secondary School Certificate (SSC)</strong><br>
-    ZP High School, Mallela<br>
-    2018 – 2019 | GPA: 8/10</p>
-  </div>
-</section> -->
-
-    <!-- Projects Section -->
-    <section id="projects">
-      <div class="user-details">
-        <h1>Projects</h1>
+      <div class="section-head reveal">
+        <h1>Skills</h1>
+        <p>Tools and technologies I use to build analytics solutions from raw data to business insights.</p>
       </div>
-
-      <!-- User Project #1:Awesome-Choco-Sales-->
-      <div class="user-projects">
-        <div class="images-right">
-          <picture>
-            <source type="image/webp" srcset="./assets/img/webp/portfolio_dashboard.webp" 
-            alt="Awesome Chocolate - Sales & Shipments Analytics Dashboard" />
-            <img alt="Awesome Chocolate - Sales & Shipments Analytics Dashboard" 
-            src="./assets/img/jpg/portfolio_dashboard.png" />
-          </picture>
-        </div>
-        <div class="contents" style="text-align: center">
-          <h3>Awesome Chocolate - Sales & Shipments Analytics Dashboard</h3>
-          <div>
-            <img
-              height="32"
-              width="32"
-              src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg"
-              alt="Power BI"
-              
-            />
-            &nbsp;
-            <img
-              height="32"
-              width="32"
-              src="https://unpkg.com/simple-icons@3.4.0/icons/github.svg"
-            />
-            &nbsp;
+      <div class="skills-grid reveal-stagger">
+        <div class="skill-card">
+          <h2>Data Analysis & Visualization</h2>
+          <div class="icons-row">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg" alt="Power BI" />
+            <i class="devicon-python-plain colored"></i>
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" alt="Pandas" />
+            <img src="https://seaborn.pydata.org/_static/logo-wide-lightbg.svg" alt="Seaborn" style="height:24px;" />
           </div>
-          <p style="text-align: justify">
-            Working on the Awesome Chocolate shipment and sales dashboard gave me the opportunity to combine strong data modeling skills with business insight. The goal? To equip the supply chain and sales teams with clear, timely, and actionable intelligence that helps them optimize performance and increase profitability.
-          </p>
-          <p style="text-align: justify">
-            With thoughtfully designed DAX measures and an intuitive data model, this dashboard makes complex logistics and financial data easy to understand, fast to analyze, and simple to act upon.
-          </p>
-          <a class="project-link" target="_blank" href="https://github.com/SatyaGanesh07/Awesome-Choco-Sales-Analytics-PowerBi.git">Check it out!</a>
+          <p>Power BI dashboards with DAX KPIs. Python EDA using Pandas, NumPy, Matplotlib, and Seaborn. Excel pivot reporting and data wrangling.</p>
+          <div class="badge-wrap"><span class="badge b-blue">Power BI</span><span class="badge b-blue">DAX</span><span class="badge b-green">EDA</span><span class="badge b-blue">Excel</span></div>
         </div>
-      </div>
-
-      <!-- Coffee Shop Sales Analysis with SQL -->
-      <div class="user-projects">
-        <div class="images-left">
-          <picture>
-            <source type="image/webp" srcset="./assets/img/webp/coffee1.webp"
-             alt="Coffee Shop Sales Analysis with SQL" />
-            <img alt="Coffee Shop Sales Analysis with SQL" 
-            src="./assets/img/jpg/coffee1.jpg" />
-          </picture>
-        </div>
-        <div class="contents-right" style="text-align: center">
-          <h3>Coffee Shop Sales Analysis with SQL</h3>
-          <i class="devicon-mysql-plain-wordmark colored" style="font-size: 65px; vertical-align: middle;"></i>
-          <img height="45" width="45" src="https://unpkg.com/simple-icons@3.4.0/icons/github.svg" alt="GitHub" style="vertical-align: middle;" />
-          <p style="text-align: justify">
-            This project focuses on analyzing the sales data of a coffee shop using advanced SQL queries to 
-            transform raw transaction records into actionable business insights. The analysis is based on a
-             comprehensive transactions database, which includes details such as sales transactions, product categories, 
-             store locations, and other key variables. The primary goal is to uncover trends in sales performance, identify
-              top-selling products, and better understand customer preferences
-          </p>
-          <a class="project-link" target="_blank" href="https://github.com/SatyaGanesh07/Coffee-Shop-Sales-Analysis-SQL.git"
-            >Check it out!</a
-          >
-        </div>
-      </div>
-
-
-
-      <!-- User Project #3: Web Scraping and Exploratory Data Analysis of Indian Hotel Bookings -->
-      <div class="user-projects">
-        <div class="images-right">
-          <picture>
-            <source type="image/webp" srcset="./assets/img/webp/web.webp" alt="Web Scraping and Exploratory Data Analysis of Indian Hotel Bookings" />
-            <img alt="Web Scraping and Exploratory Data Analysis of Indian Hotel Bookings" src="./assets/img/jpg/web.jpg" />
-          </picture>
-        </div>
-        <div class="contents" style="text-align: center">
-          <h3>Web Scraping and Exploratory Data Analysis of Indian Hotel Bookings</h3>
-          <div style="display: inline-flex; align-items: center; gap: 8px;">
-            <img height="32" width="32" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" />
-            <img height="32" width="32" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="NumPy" />
-            <img height="32" width="32" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" alt="Pandas" />
-            <img height="85" width="85" src="https://seaborn.pydata.org/_static/logo-wide-lightbg.svg" alt="Seaborn" />
-            <img height="85" width="85" src="https://matplotlib.org/_static/images/logo2.svg" alt="Matplotlib" />
+        <div class="skill-card">
+          <h2>Database & Cloud Warehouse</h2>
+          <div class="icons-row">
+            <i class="devicon-mysql-plain-wordmark colored"></i>
+            <i class="devicon-postgresql-plain-wordmark colored"></i>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Snowflake_Logo.svg" alt="Snowflake" style="height:30px;" />
           </div>
-          <p style="text-align: justify">
-              This project demonstrates a comprehensive analysis of hotel booking data collected across Indian states using web scraping and exploratory data analysis (EDA) techniques in Python. It aims to uncover pricing trends, discount patterns, customer ratings, and regional differences to provide actionable insights for travelers and hotel businesses. Using tools like BeautifulSoup for data extraction and Pandas, Seaborn for analysis and visualization, the project reveals meaningful patterns that support better travel decisions and optimized hotel pricing.
-              <br>
-          </p>
-          <a class="project-link" target="_blank" href="https://github.com/SatyaGanesh07/Web-Scraping-and-EDA-project.git">
-            Check it out!
-          </a>
+          <p>Advanced SQL for extraction, transformation, and validation. Snowflake for cloud data warehousing, layered architecture, and star schema modeling.</p>
+          <div class="badge-wrap"><span class="badge b-blue">SQL</span><span class="badge b-blue">Snowflake</span><span class="badge b-purp">Star Schema</span><span class="badge b-blue">MySQL</span></div>
         </div>
-      </div>
-
-
-
-  <!-- Use Project #4: Airline Reservation System with SQL -->
-      <div class="user-projects">
-        <div class="images-left">
-          <picture>
-            <source
-              type="image/webp"
-              srcset="./assets/img/webp/Airline.webp"
-              alt="Airline Reservation System with SQL"
-            />
-            <img alt="Airline Reservation System with SQL" src="./assets/img/jpg/Airline.jpg" />
-          </picture>
+        <div class="skill-card">
+          <h2>ETL & Data Engineering</h2>
+          <div class="icons-row">
+            <i class="devicon-python-plain colored"></i>
+            <i class="devicon-mysql-plain-wordmark colored"></i>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Snowflake_Logo.svg" alt="Snowflake" style="height:28px;" />
+          </div>
+          <p>End-to-end ETL pipelines: CSV ingestion → Snowflake staging → transformation → DIM/FACT layers. Data deduplication, null handling, and quality validation before analytics.</p>
+          <div class="badge-wrap"><span class="badge b-org">ETL Pipelines</span><span class="badge b-green">Data Quality</span><span class="badge b-purp">Dimensional Modeling</span></div>
         </div>
-        <div class="contents-right" style="text-align: center">
-          <h3>Airline Reservation System with SQL</h3>
-          <i class="devicon-mysql-plain-wordmark colored" style="font-size: 80px;"></i>
-
-          <p style="text-align: justify">
-            Developed a relational database system to manage airline operations including flight schedules, passenger bookings, payments, and aircraft assignments. The project showcases SQL skills in database design, complex querying, data validation, and business reporting. Key deliverables include insights on booking trends, revenue analysis, passenger behavior, and operational metrics, demonstrating practical applications of database management and analysis in the airline industry.
-          </p>
-          <a class="project-link" target="_blank" href="https://github.com/SatyaGanesh07/Airline-Reservation-Management-MySQL.git">
-            Check it out!
-            
-          </a>
+        <div class="skill-card">
+          <h2>Python & Libraries</h2>
+          <div class="icons-row">
+            <i class="devicon-python-plain colored"></i>
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="NumPy" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" alt="Pandas" />
+          </div>
+          <p>Data manipulation with Pandas and NumPy. Statistical analysis and visualization with Matplotlib and Seaborn. Web scraping with BeautifulSoup.</p>
+          <div class="badge-wrap"><span class="badge b-blue">Pandas</span><span class="badge b-blue">NumPy</span><span class="badge b-green">BeautifulSoup</span><span class="badge b-blue">Seaborn</span></div>
+        </div>
+        <div class="skill-card">
+          <h2>Tools & Platforms</h2>
+          <div class="icons-row">
+            <i class="devicon-git-plain-wordmark colored" style="font-size:48px;"></i>
+            <i class="devicon-github-original-wordmark colored" style="font-size:48px;"></i>
+            <i class="devicon-vscode-plain colored" style="font-size:44px;"></i>
+          </div>
+          <p>Git and GitHub for version control and collaboration. VS Code and Jupyter Notebooks as primary development environments. Jira for project tracking.</p>
+          <div class="badge-wrap"><span class="badge b-blue">Git</span><span class="badge b-blue">GitHub</span><span class="badge b-blue">VS Code</span><span class="badge b-green">Jupyter</span><span class="badge b-purp">Jira</span></div>
         </div>
       </div>
     </section>
 
-  <!-- End of Project Section -->
-<!-- Explore More Projects -->
-<div class="explore-more" style="text-align: center; margin-top: 10px; margin-bottom: 5px;">
-  <a 
-    href="https://github.com/SatyaGanesh07" 
-    target="_blank" 
-    class="project-link" 
-    style="
-      display: inline-block;
-      padding: 12px 14px;
-      background-color: #007acc;
-      color: #fff;
-      font-size: 18px;
-      font-weight: 600;
-      border-radius: 6px;
-      text-decoration: none;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-      transition: background-color 0.3s ease;
-    "
-    onmouseover="this.style.backgroundColor='#005fa3'"
-    onmouseout="this.style.backgroundColor='#007acc'"
-  >
-    🔍 Explore More Projects on GitHub
-  </a>
-  
-<!-- --------------------------------------------------------------------------------------------------------------------->
-   <!-- Contact Section -->
-<section class="contact-section" id="contact">
-  <h2 class="contact-title">
-    <h2 class="section-title"> <i class="fa fa-headphones"> </i> Get in <span>Touch</span></h2>
-    <p class="section-subtitle">Let’s connect. I’m available for project discussions, consulting opportunities, or sharing ideas that drive impact.</p>
-    <ul class="contact-list">
-  <div class="contact-wrapper">
-    <div class="contact-illustration">
-    </div>
-
-    <form class="contact-form-box">
-      <input type="text" placeholder="Name" required>
-      <input type="email" placeholder="Email" required>
-      <input type="tel" placeholder="Phone">
-      <textarea placeholder="Message" required></textarea>
-      <button type="submit"><i class="fa fa-paper-plane"></i> Submit</button>
-    </form>
-  </div>
-</section>
-<!--------------------------------------------------------------------------------------------------------------------->
-
-<!-- Resume Button Centered -->
-<div style="margin-top: 20px; display: flex; justify-content: center;">
-  <a href="https://drive.google.com/file/d/1Efm7qOqBubXK_-nxanHp7uHboOVnI9WA/view?usp=sharing" target="_blank"
-     style="padding: 10px 24px; background-color: #007acc; color: #fff; border: none; border-radius: 4px; text-decoration: none; font-weight: bold;">
-    Resume
-  </a>
-</div>
-
-<!-- Spacer Between Resume and Footer -->
-<div style="height: 40px;"></div>
-
-<!-- Spacer Between Resume and Footer -->
-<div style="height: 50px;"></div>
-
-<!-- Footer Section -->
-<footer style="background-color:#0d80fa;padding:50px 20px;color:#ffffff;text-align:center;">
-  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:50px;max-width:1000px;margin:0 auto;">
-    
-    <div style="flex:1;min-width:250px;">
-      <b style="font-size:1.2em;">SatyaGanesh | Data Analyst Portfolio</b>
-      <p style="margin-top:8px;">Transforming complex datasets into clear, actionable insights that enable smarter, data-driven business strategies.</p>
-      <div style="margin-top:15px;">
-        <a  aria-label="My LinkedIn Profile" target="_blank" href="https://www.linkedin.com/in/satyaganesh-data-analyst/"
-           style="margin:0 10px;color:#fff;font-size:1.6em;"><i class="fa fa-linkedin"></i></a>
-        <a href="https://github.com/SatyaGanesh07" target="_blank" 
-           style="margin:0 10px;color:#fff;font-size:1.6em;"><i class="fa fa-github"></i></a>
-        <a href="mailto:satyaganesh415@gmail.com" 
-           style="margin:0 10px;color:#fff;font-size:1.6em;"><i class="fa fa-envelope"></i></a>
+    <!-- ════════ PROJECTS ════════ -->
+    <section id="projects">
+      <div class="section-head reveal">
+        <h1>Projects</h1>
+        <p>End-to-end analytics engineering solutions — from raw data pipelines to executive dashboards.</p>
       </div>
+
+
+      <div class="project-card reverse reveal">
+        <!-- Left  <div class="project-img-side"><div class="img-ph"><i class="fa fa-users"></i><span>Add Dashboard Screenshot</span></div></div> -->
+        <div class="project-body">
+          <h3>Employee Attrition &amp; Workforce Analytics</h3>
+          <div class="project-tools"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Snowflake_Logo.svg" alt="Snowflake" style="height:26px;" /><i class="devicon-mysql-plain-wordmark colored"></i><img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg" alt="Power BI" /></div>
+          <div class="project-badges"><span class="badge b-blue">Snowflake</span><span class="badge b-blue">SQL</span><span class="badge b-blue">Power BI</span><span class="badge b-blue">DAX</span><span class="badge b-purp">Star Schema</span><span class="badge b-green">HR Analytics</span></div>
+          <ul class="project-bullets">
+            <li>Built an HR analytics data warehouse in Snowflake using layered SQL transformations (RAW → STAGING → CLEAN) and a star schema — dim_employee, dim_job, dim_work_arrangement + centralized fact table — to support scalable BI reporting.</li>
+            <li>Applied comprehensive data quality checks, domain validation, and deduplication using window functions and business rules (e.g., YearsAtCompany ≤ TotalWorkingYears) to ensure one accurate record per employee.</li>
+            <li>Engineered derived attributes — attrition flag, experience level (Junior/Mid/Senior), income bands — using SQL CASE logic to enable meaningful segmentation analysis across workforce dimensions.</li>
+            <li>Developed multi-page Power BI dashboards with DAX measures to analyze attrition by department, tenure, experience level, overtime, and income bands — surfacing high-risk employee groups to support retention strategy.</li>
+          </ul>
+          <a class="btn btn-dark" target="_blank" href="https://github.com/SatyaGanesh07/Employee-Attrition-Analytics-Snowflake-SQL-PowerBi.git">View on GitHub →</a>
+        </div>
+      </div>
+
+      <div class="project-card reverse reveal">
+        <!--   <div class="project-img-side"><div class="img-ph"><i class="fa fa-bar-chart"></i><span>Add Dashboard Screenshot</span></div></div>  -->
+        <div class="project-body">
+          <h3>Chocolate — Shipment &amp; Sales Analytics Dashboard</h3>
+          <div class="project-tools"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg" alt="Power BI" /></div>
+          <div class="project-badges"><span class="badge b-blue">Power BI</span><span class="badge b-blue">DAX</span><span class="badge b-purp">Star Schema</span><span class="badge b-green">Time Intelligence</span><span class="badge b-org">MoM Analysis</span></div>
+          <ul class="project-bullets">
+            <li>Built an interactive shipment and sales analytics dashboard in Power BI using star-schema modeling (shipment + calendar tables) to enable accurate time-intelligence analysis across periods.</li>
+            <li>Developed time-intelligence DAX measures for month-over-month (MoM) changes in sales, shipments, boxes, and costs, with dynamic latest-period KPI calculations based on the most recent calendar date.</li>
+            <li>Implemented profit margin calculations with a configurable 60% profit target indicator; applied conditional formatting to highlight performance against thresholds and trend directions.</li>
+            <li>Designed Low-Box Shipment (LBS) logic to segment and identify small shipment inefficiencies; built executive summary tiles and interactive date filtering for fast, reliable business decision-making.</li>
+          </ul>
+          <a class="btn btn-dark" target="_blank" href="https://github.com/SatyaGanesh07/Credit-Risk-Credit-Score-Analysis-Python-EDA.git">View on GitHub →</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-body">
+          <h3>Ecommerce Sales Analytics</h3>
+          <div class="project-tools"><i class="devicon-mysql-plain-wordmark colored"></i><img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg" alt="Power BI" /></div> <img style="height:26px;" />
+          <div class="project-badges"><span class="badge b-blue">SQL</span><span class="badge b-blue">Power BI</span><span class="badge b-blue">DAX</span><span class="badge b-green">Star Schema</span><span class="badge b-org">Window Functions</span></div>
+          <ul class="project-bullets">
+           <li>Built a cloud-based ecommerce data warehouse in Snowflake using a layered architecture — RAW → STAGING → CLEAN → DIM/FACT — for structured, traceable analytics delivery.</li>
+<li>Performed comprehensive SQL data quality checks including null detection, duplicate transactions, revenue integrity validation (amount ≠ quantity × unit_price), rating range enforcement, and statistical outlier flagging using the 3-sigma rule.</li>
+<li>Derived business metrics in SQL — days_to_deliver, order_value_band, delivery_category — and designed a star schema (fact + product/customer/location dimensions) with surrogate keys for efficient BI reporting.</li>
+<li>Developed Power BI dashboards with DAX measures to visualize revenue trends, delivery performance, product sales, and customer ratings using week-over-week and month-over-month window function analysis.</li>
+          </ul>
+          <a class="btn btn-dark" target="_blank" href="https://github.com/SatyaGanesh07/Ecommerce-Sales-Analytics-Snowflake-SQL-Power-BI-.git">View on GitHub →</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <!-- <div class="project-img-side"><div class="img-ph"><i class="fa fa-line-chart"></i><span>Add EDA Visualization</span></div></div>  -->
+        <div class="project-body">
+          <h3>Credit Risk &amp; Credit Score Analysis</h3>
+          <div class="project-tools"><i class="devicon-python-plain colored"></i><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" alt="Pandas" /><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="NumPy" /><img src="https://seaborn.pydata.org/_static/logo-wide-lightbg.svg" alt="Seaborn" style="height:22px;" /></div>
+          <div class="project-badges"><span class="badge b-blue">Python</span><span class="badge b-blue">Pandas</span><span class="badge b-green">EDA</span><span class="badge b-org">100K+ Records</span><span class="badge b-purp">28 Variables</span><span class="badge b-green">IQR Outlier Removal</span></div>
+          <ul class="project-bullets">
+            <li>Analyzed 100,000 customer records across 28 financial, demographic, and behavioral variables to study creditworthiness patterns and credit score drivers at scale.</li>
+            <li>Cleaned and prepared data using Pandas — removing irrelevant identifiers, handling type inconsistencies, and filtering income outliers via the IQR method; engineered Debt-to-Income Ratio and Income Bracket features.</li>
+            <li>Conducted univariate, bivariate, and multivariate analysis using histograms, box plots, pair plots, correlation heatmaps, and loan-type vs. credit score heatmaps to uncover interactions among financial variables.</li>
+            <li>Delivered business insights linking income stability, payment delays, credit utilization, and loan type to credit score outcomes — proposing a data-driven credit scoring framework to support risk management and loan approval decisions.</li>
+          </ul>
+          <a class="btn btn-dark" target="_blank" href="https://github.com/SatyaGanesh07/Credit-Risk-Credit-Score-Analysis-Python-EDA.git">View on GitHub →</a>
+        </div>
+      </div>
+
+      <div class="explore-more reveal">
+        <a href="https://github.com/SatyaGanesh07" target="_blank" class="btn btn-primary">🔍 &nbsp;Explore More Projects on GitHub</a>
+      </div>
+    </section>
+
+    <!-- ════════ CONTACT — P1 layout · P2 light theme ════════ -->
+    <section id="contact">
+      <div class="section-head reveal">
+        <h1>Get In Touch</h1>
+        <p>Open to Data Analyst, BI Developer, and Analytics Engineering roles. Let's connect.</p>
+      </div>
+
+      <div class="contact-inner-2col reveal">
+
+        <!-- Left — info -->
+        <div class="contact-info-col">
+          <h2>Let's work<br><em>together.</em></h2>
+          <p>Open to full-time data analyst roles, project collaborations, and consulting opportunities. I'd love to talk about how data can solve your business challenges.</p>
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fa fa-envelope"></i></div>
+              <div class="contact-item-text">
+                <span class="ci-label">Email</span>
+                <span class="ci-val"><a href="mailto:satyaganesh415@gmail.com">satyaganesh415@gmail.com</a></span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fa fa-phone"></i></div>
+              <div class="contact-item-text">
+                <span class="ci-label">Phone</span>
+                <span class="ci-val"><a href="tel:+917815977717">+91 78159 77717</a></span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fa fa-map-marker"></i></div>
+              <div class="contact-item-text">
+                <span class="ci-label">Location</span>
+                <span class="ci-val">Hyderabad, India</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fa fa-linkedin"></i></div>
+              <div class="contact-item-text">
+                <span class="ci-label">LinkedIn</span>
+                <span class="ci-val"><a href="https://www.linkedin.com/in/satyaganesh-data-analyst/" target="_blank">satyaganesh-data-analyst</a></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right — form -->
+        <div class="contact-form-col">
+          <form id="contact-form">
+            <div class="form-group">
+              <label for="from_name">Name</label>
+              <input type="text" id="from_name" name="from_name" placeholder="Your full name" required />
+            </div>
+            <div class="form-group">
+              <label for="from_email">Email</label>
+              <input type="email" id="from_email" name="from_email" placeholder="your@email.com" required />
+            </div>
+            <div class="form-group">
+              <label for="phone"> Phone (optional) </label>
+              <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX" />
+            </div>
+            <div class="form-group">
+              <label for="message"> Message </label>
+              <textarea id="message" name="message" placeholder="Tell me about the opportunity or project..." required></textarea>
+            </div>
+            <button type="submit" class="form-submit-btn"><i class="fa fa-paper-plane"></i>&nbsp; Send Message</button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Resume strip -->
+    <div class="resume-strip reveal">
+      <a href="https://drive.google.com/file/d/1F3KeZDZ3FV2IjGY7oej72i9oWgV9CLXd/view?usp=sharing" target="_blank" class="btn btn-primary">Download Resume</a>
     </div>
 
-    <div style="flex:1;min-width:200px;">
-      <b style="font-size:1.2em;">Quick Links</b>
-      <ul style="list-style:none;padding:0;margin-top:10px;">
-        <li><a href="#home" style="color:#fff;text-decoration:none;font-size:1.05em;">Home</a></li>
-        <li><a href="#skills" style="color:#fff;text-decoration:none;font-size:1.05em;">Skills</a></li>
-        <li><a href="#projects" style="color:#fff;text-decoration:none;font-size:1.05em;">Projects</a></li>
-        <li><a href="#contact" style="color:#fff;text-decoration:none;font-size:1.05em;">Contact</a></li>
-      </ul>
-    </div>
+    <!-- ════════ FOOTER ════════ -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <span class="footer-name">Satya Ganesh</span>
+          <p>Transforming complex datasets into structured, actionable insights that enable smarter, data-driven business decisions.</p>
+          <div class="footer-social">
+            <a href="https://www.linkedin.com/in/satyaganesh-data-analyst/" target="_blank" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
+            <a href="https://github.com/SatyaGanesh07" target="_blank" aria-label="GitHub"><i class="fa fa-github"></i></a>
+            <a href="mailto:satyaganesh415@gmail.com" aria-label="Email"><i class="fa fa-envelope"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <span class="footer-label">Quick Links</span>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <span class="footer-label">Contact</span>
+          <ul>
+            <li><i class="fa fa-envelope"></i><a href="mailto:satyaganesh415@gmail.com">satyaganesh415@gmail.com</a></li>
+            <li><i class="fa fa-map-marker"></i> Hyderabad, India</li>
+            <li><i class="fa fa-phone"></i> +91 7815977717</li>
+            <li><i class="fa fa-linkedin"></i><a href="https://www.linkedin.com/in/satyaganesh-data-analyst/" target="_blank">LinkedIn Profile</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">Designed with <span style="color:#f87171;">♥</span> by Satya Ganesh &nbsp;|&nbsp; &copy; 2025 All Rights Reserved.</div>
+    </footer>
 
-    <div style="flex:1;min-width:200px;">
-      <b style="font-size:1.2em;">Contact Info</b>
-      <ul style="list-style:none;padding:0;margin-top:10px;">
-        <li><i class="fa fa-envelope"><a href="mailto:satyaganesh415@gmail.com" style="color:#fff;text-decoration:none;"> satyaganesh415@gmail.com</a></i></li>
-        <li><i class="fa fa-map-marker">  </i> Hyderabad, India</li>
-        <li><i class="fa fa-phone">  </i> +91 7815977717</li>
-      </ul>
-    </div>
-  </div>
-
-  <div style="margin-top:25px;font-size:0.95em;">
-    Designed with <span style="color:red;">&hearts;</span> by Satya Ganesh<br>
-    &copy; 2025 Satya Ganesh | All Rights Reserved.
-  </div>
-</footer>
-
-<!-- EmailJS Integration -->
-<script src="https://cdn.jsdelivr.net/npm/emailjs-com@2.6.4/dist/email.min.js"></script>
-<script>
-  (function() {
-    emailjs.init("BgYApSRA_066Q0NQ-"); // Replace with your EmailJS User ID
-  })();
-
-  document.getElementById("contact-form").addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const serviceID = "service_tbho2zm"; // Replace with your EmailJS service ID
-    const templateID = "template_x88gpss"; // Replace with your EmailJS template ID
-
-    emailjs.sendForm(serviceID, templateID, this)
-      .then(() => alert("Message sent successfully!"))
-      .catch(err => {
-        console.error("EmailJS Error:", err);
-        alert("Failed to send message. Please try again later.");
-      });
-  });
-</script>
-
-
-<!-- ///////////////////////////////////////////////////////////////////////////////////-->
-
-<style>
-/* Contact Section */
-.contact-section {
-  background-color: #ffffff; /* pure white */
-  padding: 70px 0;
-  text-align: center;
-}
-
-.contact-title {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #111;
-  margin-bottom: 40px;
-}
-
-.contact-title span {
-  color: #322ace;
-}
-
-.contact-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 50px;
-  max-width: 1000px;
-  margin: auto;
-}
-
-/* Image */
-.contact-illustration img {
-  width: 320px;
-  max-width: 100%;
-}
-
-/* Form */
-.contact-form-box {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 380px;
-  background: #ffffff;
-  border: 1px solid #e5e5e5;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-  border-radius: 10px;
-  padding: 30px;
-}
-
-.contact-form-box input,
-.contact-form-box textarea {
-  width: 100%;
-  margin-bottom: 15px;
-  padding: 12px 14px;
-  font-size: 15px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  transition: 0.3s;
-}
-
-.contact-form-box input:focus,
-.contact-form-box textarea:focus {
-  outline: none;
-  border-color: #296ede;
-  box-shadow: 0 0 5px rgba(136,42,206,0.3);
-}
-
-.contact-form-box textarea {
-  resize: none;
-  height: 120px;
-}
-
-.contact-form-box button {
-  background-color: #0078FF;
-  color: #fff;
-  border: none;
-  padding: 12px;
-  border-radius: 6px;
-  font-size: 16px;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.contact-form-box button:hover {
-  background-color: #005fcc;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .contact-wrapper {
-    flex-direction: column;
-  }
-  .contact-illustration img {
-    width: 250px;
-  }
-}
-</style>
-
-
-<!-- /////////////////////////////////////////////////////////////////////////////////////////////////////////-->
-<!-- Animations -->
-
-    <!-- Import JS: Particles Theme -->
+    <!-- ════════ SCRIPTS ════════ -->
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <!-- Import JS: Sweet Scroll -->
     <script src="./assets/js/sweet-scroll.min.js"></script>
-    <!-- Import JS: Google Analytics -->
     <script src="./assets/js/google-analytics.js"></script>
-    <!-- Import JS: Main Script -->
     <script src="./assets/js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@2.6.4/dist/email.min.js"></script>
+
+    <!-- Scroll-reveal -->
+    <script>
+      (function () {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal, .reveal-stagger').forEach(function (el) { obs.observe(el); });
+      })();
+    </script>
+
+    <!-- Nav: dark over hero, white over content -->
+    <script>
+      (function () {
+        var nav    = document.getElementById('main-nav');
+        var hero   = document.getElementById('hero-section');
+        var toggle = document.getElementById('nav-toggle');
+        var links  = document.getElementById('nav-links');
+
+        var heroObs = new IntersectionObserver(function (entries) {
+          /* hero visible = dark; hero out of view = white */
+          nav.classList.toggle('scrolled', !entries[0].isIntersecting);
+        }, { threshold: 0.05 });
+        heroObs.observe(hero);
+
+        toggle && toggle.addEventListener('click', function () { links.classList.toggle('open'); });
+        links && links.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () { links.classList.remove('open'); });
+        });
+      })();
+    </script>
+
+    <!-- EmailJS -->
+    <script>
+      (function () { emailjs.init("BgYApSRA_066Q0NQ-"); })();
+      document.getElementById("contact-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var btn = this.querySelector(".form-submit-btn");
+        btn.textContent = "Sending…"; btn.disabled = true;
+        emailjs.sendForm("service_tbho2zm", "template_x88gpss", this)
+          .then(function () { btn.textContent = "Message Sent ✓"; btn.style.background = "#16a34a"; })
+          .catch(function (err) { console.error("EmailJS:", err); btn.textContent = "Failed — Try Again"; btn.style.background = "#dc2626"; btn.disabled = false; });
+      });
+    </script>
+
   </body>
 </html>
